@@ -29,6 +29,19 @@ const RTI_DRAFTS = [
   { k: "rtiApplication", e: "ℹ️", n: "RTI आवेदन" },
   { k: "rtiReply", e: "📄", n: "RTI उत्तर" }
 ];
+const GOV_SOURCES_HTML = `<div class="card pai-gov-sources" style="margin-top:14px;font-size:.92em;line-height:1.55">
+  <b>⚠️ अस्वीकरण (Disclaimer)</b>
+  <p style="margin:6px 0">Panchayat AI एक निजी ऐप है (TechGaon AI Services)। यह किसी सरकारी संस्था का प्रतिनिधित्व <b>नहीं</b> करता और भारत सरकार, उत्तर प्रदेश सरकार या पंचायती राज विभाग से संबद्ध या अधिकृत नहीं है।</p>
+  <b>📌 सरकारी जानकारी के मूल स्रोत (Official Sources)</b>
+  <ul style="margin:6px 0 0;padding-left:18px">
+   <li><a href="https://panchayatiraj.up.nic.in/" target="_blank" rel="noopener">पंचायती राज विभाग, उ.प्र. — panchayatiraj.up.nic.in</a></li>
+   <li><a href="https://shasanadesh.up.gov.in/" target="_blank" rel="noopener">उ.प्र. शासनादेश पोर्टल — shasanadesh.up.gov.in</a></li>
+   <li><a href="https://panchayat.gov.in/" target="_blank" rel="noopener">पंचायती राज मंत्रालय, भारत सरकार — panchayat.gov.in</a></li>
+   <li><a href="https://egramswaraj.gov.in/" target="_blank" rel="noopener">eGramSwaraj — egramswaraj.gov.in</a></li>
+   <li><a href="https://up.gov.in/" target="_blank" rel="noopener">उत्तर प्रदेश सरकार — up.gov.in</a></li>
+  </ul>
+  <small style="display:block;margin-top:6px">ऐप में दिखाए गए शासनादेश इन्हीं सार्वजनिक स्रोतों से लिए गए हैं। उपयोग से पहले मूल आदेश/स्रोत से अवश्य मिलान करें।</small>
+ </div>`;
 const BASE_DRAFTS = [
   { k: "patra", e: "✉️", n: "पत्र", d: "उच्चाधिकारी या विभाग को पत्र" },
   { k: "spasht", e: "🧾", n: "स्पष्टीकरण", d: "प्राप्त नोटिस का उत्तर / स्पष्टीकरण" },
@@ -446,7 +459,7 @@ function igrs(el){
  save:async entry=>{const list=LS.get("drafts")||[],i=list.findIndex(x=>x.id===entry.id),saved={...entry,at:Date.now()};if(i>=0)list[i]=saved;else list.unshift(saved);if(!LS.set("drafts",list.slice(0,50)))throw Error("Draft Save नहीं हुआ।");toast("IGRS Draft saved ✓");}});
  S.igrsRestore=null;S.chatCleanup=()=>workspace?.destroy();
 }
-function goSearch(el) { if(window.PAI_GO_SEARCH?.mount) window.PAI_GO_SEARCH.mount(el); else el.textContent="GO Search अभी नहीं खुल रहा। Refresh करें।"; }
+function goSearch(el) { if(window.PAI_GO_SEARCH?.mount) { window.PAI_GO_SEARCH.mount(el); el.insertAdjacentHTML("beforeend", GOV_SOURCES_HTML); } else el.textContent="GO Search अभी नहीं खुल रहा। Refresh करें।"; }
 
 /* ---------- होम ---------- */
 function home(el) {
@@ -480,7 +493,7 @@ function home(el) {
   <div class="card" style="margin-top:14px"><b>Try asking:</b>
    ${["ग्राम पंचायत की खुली बैठक आयोजित करने की प्रक्रिया क्या है?","ग्राम पंचायत की कार्ययोजना (GPDP) कैसे तैयार की जाती है?","15वें वित्त आयोग की धनराशि से कार्य कराते समय किन बातों का ध्यान रखना चाहिए?","ग्राम पंचायत में RTI आवेदन मिलने पर सचिव को क्या करना चाहिए?"]
      .map(q => `<div class="lib-item"><a data-ask="${esc(q)}">❓ ${esc(q)}</a></div>`).join("")}
-  </div>`;
+  </div>${GOV_SOURCES_HTML}`;
   const homeGoogleLogin = el.querySelector("#homeGoogleLogin");
   if (homeGoogleLogin) homeGoogleLogin.onclick = startGoogleLogin;
   window.PAI_DASH?.mount(el, {
