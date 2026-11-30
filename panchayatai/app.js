@@ -440,14 +440,14 @@ function medHelp(el) {
   const msg = "नमस्कार।\nमेरा चिकित्सा प्रतिपूर्ति फॉर्म भरने में हमारी help करें।\nमुझे call करें।";
   el.innerHTML = `<div class="card"><h2>🩺 चिकित्सा प्रतिपूर्ति Help</h2>
    <p style="font-size:1.05em;line-height:1.6">आपका चिकित्सा प्रतिपूर्ति फॉर्म <b>Admin Team</b> द्वारा भरा जाएगा।</p>
-   <p style="line-height:1.6">Panchayat AI Help Admin Team से <a href="tel:+918707822481"><b>8707822481</b></a> पर संपर्क करें।</p>
+   <p style="line-height:1.6">Panchayat AI Help Admin Team से <a href="tel:+918707879481"><b>8707879481</b></a> पर संपर्क करें।</p>
    <label for="medMsg"><b>संदेश</b></label>
    <textarea id="medMsg" rows="5" style="width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font-size:1em;border-radius:10px;border:1px solid #cfd8dc">${esc(msg)}</textarea>
    <div class="btn-row"><button class="btn" id="medWa" type="button" style="background:#25D366;border-color:#25D366;color:#fff">WhatsApp पर भेजें</button>
-   <a class="btn alt" href="tel:+918707822481">📞 Call करें</a></div></div>`;
+   <a class="btn alt" href="tel:+918707879481">📞 Call करें</a></div></div>`;
   el.querySelector("#medWa").onclick = () => {
     const t = el.querySelector("#medMsg").value.trim() || msg;
-    window.open("https://wa.me/918707822481?text=" + encodeURIComponent(t), "_blank");
+    window.open("https://wa.me/918707879481?text=" + encodeURIComponent(t), "_blank");
   };
 }
 function gstNo(el) { if(window.PAI_GST?.mountDetail) { window.PAI_GST.mountDetail(el); S.chatCleanup=()=>window.PAI_GST?.cleanup?.(); } else el.textContent="GST No Detail अभी नहीं खुल रहा। Refresh करें।"; }
@@ -475,6 +475,7 @@ function home(el) {
   <div class="home-options">
     <div class="grid draft-grid home-feature-pair pai-office-tiles">
       <button class="tile cashbook-home-tile pai-home-tile" data-go="cashbook"><span class="new-pulse">NEW</span><span class="e pai-home-icon"><svg class="pai-tile-svg cb-book-svg" viewBox="0 0 96 96" aria-hidden="true"><rect x="20" y="14" width="57" height="69" rx="7" fill="#27896d" stroke="#17624f" stroke-width="2"/><path d="M28 15v67" stroke="#a4ead4" stroke-width="4"/><g class="cb-book-page"><rect x="36" y="25" width="31" height="42" rx="3" fill="#f2fff9"/><path d="M42 35h19m-19 8h19m-19 8h12" stroke="#76bba6" stroke-width="3" stroke-linecap="round"/></g><circle cx="68" cy="73" r="14" fill="#d6f9e5" stroke="#74bd9a" stroke-width="2"/><path d="m61 73 5 5 10-12" fill="none" stroke="#1a8655" stroke-width="4" stroke-linecap="round"/></svg></span><b>कैशबुक बनवाएँ</b><small>स्टेटमेंट अपलोड करें और 10 मिनट में कैशबुक पाएँ</small></button>
+      <button class="tile med-help-tile home-ai-new" data-go="medHelp" style="position:relative"><span class="new-pulse">NEW</span><span class="e">🩺</span><b>चिकित्सा प्रतिपूर्ति Help</b></button>
       <button class="tile ai-tile" data-go="chat"><span class="e pai-ai-logo"><img src="ai-help-icon.svg?v=20261121-generic-ai2" alt="" width="53" height="53" decoding="async"></span><b>AI Help</b><small>UP के नियम व पंचायत कार्य</small></button>
       <button class="tile ai-tile" data-go="tools"><span class="e">🧰</span><b>AI Tools</b><small>10 conversion tools</small></button>
       <button class="tile go-search-tile" type="button" data-go="goSearch"><span class="e">📚</span><b>GO Search</b><small>Search GO · Original PDF</small></button>
@@ -482,7 +483,6 @@ function home(el) {
       <button class="tile gst-calc-tile" data-go="gstCalc"><span class="e pai-gst-icon"><img src="gst-calculator-icon.svg?v=20261124-premium1" alt="" width="53" height="53" decoding="async"></span><b>GST Calculator</b></button>\n       <button class="tile pai-age-tile" data-go="ageCalc"><span class="e">🎂</span><b>Age Calculator</b><small>DOB से आयु निकालें</small></button>
       <button class="tile gst-rates-tile" data-go="gstRates"><span class="e">📦</span><b>GST दरें जानें</b><small>ईंट, गिट्टी, मौरंग आदि की GST दर जानें</small></button>
       <button class="tile gst-no-tile" data-go="gstNo"><span class="e">🔎</span><b>GST No Detail</b></button>
-      <button class="tile med-help-tile" data-go="medHelp"><span class="e">🩺</span><b>चिकित्सा प्रतिपूर्ति Help</b></button>
       <a class="tile" href="https://techgaon.in/karmcharinews/"><span class="e">📰</span><b>Panchayat News</b><small>District & State updates</small></a>
       <button class="tile home-estimate" data-go="estimate"><span class="e">📐</span><b>Estimate Calculator</b></button>
       <button class="tile" data-go="rti"><span class="e">ℹ️</span><b>RTI</b></button>
