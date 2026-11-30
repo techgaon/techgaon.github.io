@@ -20,7 +20,7 @@
   const date = value => value?.toDate ? value.toDate().toLocaleString("hi-IN",{timeZone:"Asia/Kolkata"}) : "अभी";
   const chunkId = (fileId, index) => fileId + "_" + String(index).padStart(3,"0");
   const WHATSAPP_MESSAGE = "मैंने अपनी ग्राम पंचायत का स्टेटमेंट उपलोड कर दिया है , हमारी कैशबुक जल्दी बना के अपलोड करें ।";
-  const WHATSAPP_URL = "https://wa.me/919129203268?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+  const WHATSAPP_URL = "https://wa.me/918707879481?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
   const hash = async data => [...new Uint8Array(await crypto.subtle.digest("SHA-256",data))].map(x=>x.toString(16).padStart(2,"0")).join("");
   function errorText(error) {
     if (/permission-denied|insufficient permissions/i.test(error?.code+" "+error?.message)) return "यह सुविधा अभी सर्वर पर सक्रिय नहीं है या इस खाते को अनुमति नहीं मिली है। एडमिन से संपर्क करें।";
