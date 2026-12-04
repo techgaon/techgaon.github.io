@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const isAdmin=user=>!!(user?.emailVerified&&user.email?.toLowerCase()==="surajbhanpandey853@gmail.com");
+  const isAdmin=user=>!!(user?.emailVerified&&["surajbhanpandey853@gmail.com","techgaonai@gmail.com"].includes(String(user.email||"").toLowerCase()));
   function choices(roles,settings,current="") {
     const hidden=new Set(Array.isArray(settings?.disabledRoles)?settings.disabledRoles:[]);
     return Object.entries(roles).filter(([id])=>!hidden.has(id)||id===current).map(([id,role])=>({id,...role,enabled:!hidden.has(id)}));
