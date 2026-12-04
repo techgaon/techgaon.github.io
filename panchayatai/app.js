@@ -447,6 +447,7 @@ function medHelp(el) {
    <a class="btn alt" href="tel:+918707879481">📞 Call करें</a></div></div>`;
   el.querySelector("#medWa").onclick = () => {
     const t = el.querySelector("#medMsg").value.trim() || msg;
+    logWa("medical", t);
     window.open("https://wa.me/918707879481?text=" + encodeURIComponent(t), "_blank");
   };
 }
@@ -1235,8 +1236,30 @@ function news(el) {
   }).catch(() => { $("#nl").innerHTML = `<p class="hint">Could not load news — please try again shortly.</p>`; });
 }
 
-const ADMIN_EMAIL = "surajbhanpandey853@gmail.com";
-const isAdmin = () => !!(S.user && S.user.emailVerified && S.user.email.toLowerCase() === ADMIN_EMAIL);
+const ADMIN_EMAILS = ["surajbhanpandey853@gmail.com", "techgaonai@gmail.com"];
+const ADMIN_EMAIL = ADMIN_EMAILS[0];
+const isAdmin = () => !!(S.user && S.user.emailVerified && ADMIN_EMAILS.includes(String(S.user.email || "").toLowerCase()));
+// WhatsApp संदेश का रिकॉर्ड (कौन, किस नंबर से, क्या भेजा) — केवल एडमिन पढ़ सकते हैं
+async function logWa(kind, text) {
+  try {
+    if (!S.user || !S.db || S.user.uid === "demo") return;
+    await S.db.collection("paiWaMessages").add({ uid: S.user.uid, email: S.user.email || "", name: String(S.profile?.name || S.user.displayName || "").slice(0, 120),
+      phone: String(S.profile?.phone || "").slice(0, 20), kind: String(kind || "other").slice(0, 20), text: String(text || "").slice(0, 1000),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+  } catch (e) { console.warn("WhatsApp log failed", e); }
+}
+window.PAI_LOG_WA = logWa;
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/918707879481"]');
+  if (a) { let t = ""; try { t = decodeURIComponent((a.href.split("text=")[1] || "").replace(/\+/g, " ")); } catch {} logWa(a.dataset.waKind || "cashbook", t); }
+}, true);
+async function adminWaMsgs(panel) {
+  const snap = await S.db.collection("paiWaMessages").orderBy("createdAt", "desc").limit(200).get();
+  const kinds = { medical: "🩺 चिकित्सा प्रतिपूर्ति", cashbook: "📒 कैशबुक" };
+  panel.innerHTML = '<div class="card"><h3>💬 WhatsApp संदेश (' + snap.size + ')</h3><p class="hint">उपयोगकर्ता द्वारा "WhatsApp पर भेजें" दबाने पर यहाँ दर्ज होता है — नाम व नंबर उनकी प्रोफ़ाइल से।</p></div>' +
+    (snap.empty ? '<div class="card">अभी कोई संदेश नहीं।</div>' : snap.docs.map(d => { const m = d.data(); const at = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString("hi-IN", { timeZone: "Asia/Kolkata" }) : "";
+      return '<div class="card"><b>' + esc(kinds[m.kind] || m.kind || "") + '</b> · <small>' + esc(at) + '</small><p>👤 ' + esc(m.name || "—") + ' · 📞 ' + (m.phone ? '<a href="tel:+91' + esc(m.phone) + '">' + esc(m.phone) + '</a>' : '—') + ' · ' + esc(m.email || "") + '</p><p style="white-space:pre-wrap;margin:6px 0 0">' + esc(m.text || "") + '</p></div>'; }).join(""));
+}
 function googleIcon() {
   return '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="">';
 }
@@ -1323,12 +1346,12 @@ function payUI(id) {
 
 async function admin(el) {
   if (!isAdmin()) { S.after = 'admin'; el.innerHTML = '<div class="card"><h2>Admin login</h2><p>Sign in with the administrator Google account.</p><button class="gbtn" data-go="login">' + googleIcon() + ' Continue with Google</button></div>'; return; }
-  el.innerHTML = '<h2>Admin</h2><div class="seg"><button data-panel="overview">Visitors</button><button data-panel="limits">Limits</button><button data-panel="plans">Plans</button><button data-panel="coupons">Coupons</button><button data-panel="users">Users</button><button data-panel="payments">Payments</button><button data-panel="design">🎨 Design</button><button data-panel="aiStatus">AI Status</button><button data-panel="cashbooks">📒 Cashbook</button><button data-panel="roles">पद दिखाएँ / बंद करें</button></div><div id="adminPanel"></div>';
+  el.innerHTML = '<h2>Admin</h2><div class="seg"><button data-panel="overview">Visitors</button><button data-panel="limits">Limits</button><button data-panel="plans">Plans</button><button data-panel="coupons">Coupons</button><button data-panel="users">Users</button><button data-panel="payments">Payments</button><button data-panel="design">🎨 Design</button><button data-panel="aiStatus">AI Status</button><button data-panel="cashbooks">📒 Cashbook</button><button data-panel="waMsgs">💬 WhatsApp संदेश</button><button data-panel="roles">पद दिखाएँ / बंद करें</button></div><div id="adminPanel"></div>';
   el.querySelectorAll('[data-panel]').forEach(b => b.onclick = async () => {
     el.querySelectorAll('[data-panel]').forEach(x => x.classList.toggle('on', x === b));
     S.chatCleanup?.(); S.chatCleanup=null;
     const panel = $("#adminPanel"); panel.dataset.panel=b.dataset.panel;panel.innerHTML = '<p class="typing">Loading…</p>';
-    try { await ({ overview: adminOverview, limits: adminLimits, plans: adminPlans, coupons: adminCoupons, users: adminUsers, payments: adminPayments, design:adminDesign, aiStatus:adminAIStatus, cashbooks:adminCashbooks, roles:adminRoles }[b.dataset.panel])(panel); }
+    try { await ({ overview: adminOverview, limits: adminLimits, plans: adminPlans, coupons: adminCoupons, users: adminUsers, payments: adminPayments, design:adminDesign, aiStatus:adminAIStatus, cashbooks:adminCashbooks, waMsgs:adminWaMsgs, roles:adminRoles }[b.dataset.panel])(panel); }
     catch (e) { panel.innerHTML = '<div class="card">Admin data could not load. Please try again.</div>'; console.error(e); }
   });
   el.querySelector('[data-panel="overview"]').click();
@@ -1513,7 +1536,7 @@ async function adminUsers(panel) {
         b.disabled = true;
         try {
           const d = docs.find(d => d.id === b.dataset.block);
-          if (d.id === S.user.uid || d.data().email === ADMIN_EMAIL) throw new Error('The administrator cannot be blocked');
+          if (d.id === S.user.uid || ADMIN_EMAILS.includes(d.data().email)) throw new Error('The administrator cannot be blocked');
           await col.doc(d.id).update({ blocked: !d.data().blocked }); $("#findUser").click();
         } catch(e) { $("#userMessage").textContent = e.message; b.disabled = false; }
       });
