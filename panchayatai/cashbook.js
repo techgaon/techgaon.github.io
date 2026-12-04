@@ -15,7 +15,8 @@
   const NOTICE = "स्टेटमेंट अपलोड होने के बाद एडमिन टीम द्वारा आपकी कैशबुक तैयार करके भेजी जाएगी। इसके बाद आप उसे डाउनलोड कर सकेंगे। इस प्रक्रिया में कुछ समय लग सकता है।";
   const SAMPLE = "samples/Sample_Cashbook_Redacted.pdf";
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const admin = user => !!(user?.emailVerified && user.email?.toLowerCase() === ADMIN);
+  const ADMINS = [ADMIN, "techgaonai@gmail.com"];
+  const admin = user => !!(user?.emailVerified && ADMINS.includes(String(user.email || "").toLowerCase()));
   const filename = name => String(name || "cashbook").replace(/[\\/\u0000-\u001f\u007f]/g,"_").slice(0,180);
   const date = value => value?.toDate ? value.toDate().toLocaleString("hi-IN",{timeZone:"Asia/Kolkata"}) : "अभी";
   const chunkId = (fileId, index) => fileId + "_" + String(index).padStart(3,"0");
@@ -275,10 +276,21 @@
     function deleteForm(r){
       return '<button type="button" class="btn cb-danger" data-cb-delete-open>'+(r.status==="deleting"?'हटाना पूरा करें':'Delete अनुरोध')+'</button><section class="cb-delete-box" data-cb-delete-box hidden><p><b>यह अनुरोध और इसकी सभी स्टेटमेंट व तैयार कैशबुक फाइलें स्थायी रूप से हटेंगी।</b> उपयोगकर्ता की सूची से भी सब गायब हो जाएगा।</p><div class="btn-row"><button type="button" class="btn cb-danger" data-cb-delete-confirm>हाँ, अनुरोध और फाइलें हटाएँ</button><button type="button" class="btn alt" data-cb-delete-cancel>रद्द करें</button></div></section>';
     }
+    const people={};
+    async function fillUsers(box){
+      for(const card of box.querySelectorAll("[data-cb-admin-request]")){
+        const r=records.find(x=>x.id===card.dataset.cbAdminRequest);if(!r?.uid||card.querySelector(".cb-user"))continue;
+        try{if(!(r.uid in people)){const s=await context.db.collection("users").doc(r.uid).get();people[r.uid]=s.exists?s.data():{};}}catch(e){people[r.uid]={};}
+        const u=people[r.uid]||{},p=document.createElement("p");p.className="cb-user";
+        p.innerHTML='👤 <b>'+esc(u.name||u.nameHindi||"—")+'</b> · 📞 '+(u.phone?'<a href="tel:+91'+esc(u.phone)+'">'+esc(u.phone)+'</a>':'—');
+        card.querySelector("h3")?.after(p);
+      }
+    }
     const draw=()=>{
       if(busy||editingId){pendingRender=true;return;}
       const filter=el.querySelector("#cb-filter").value,box=el.querySelector("[data-cb-admin-list]"),shown=records.filter(r=>filter==="all"||r.status===filter);
       box.innerHTML=shown.length?shown.map(r=>'<article class="card cb-request" data-cb-admin-request="'+esc(r.id)+'"><h3>'+esc(r.email)+'</h3><p>'+esc(r.statement.name)+' · '+esc(date(r.createdAt))+'</p><b>'+esc(STATUS[r.status]||r.status)+'</b>'+returnedNote(r)+'<p class="hint">अनुरोध: '+esc(r.id)+'</p><div class="btn-row">'+(!["uploading","deleting"].includes(r.status)?'<button type="button" class="btn alt" data-cb-statement>Download Statement</button>':"")+(r.status==="pending"?'<button type="button" class="btn" data-cb-start>बनाना शुरू करें</button>':"")+'</div>'+outputForms(r)+'<div class="btn-row">'+returnForm(r)+deleteForm(r)+'</div></article>').join(""):'<p>इस स्थिति में कोई अनुरोध नहीं है।</p>';
+      fillUsers(box);
       box.querySelectorAll("[data-cb-admin-request]").forEach(card=>{
         const request=records.find(r=>r.id===card.dataset.cbAdminRequest),q=s=>card.querySelector(s);
         q("[data-cb-statement]")?.addEventListener("click",()=>run(async progress=>save(await service.download(request,"statement",progress)),"स्टेटमेंट डाउनलोड कर दिया गया है।"));
