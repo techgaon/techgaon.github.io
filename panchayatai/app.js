@@ -440,15 +440,15 @@ function medHelp(el) {
   const msg = "नमस्कार।\nमेरा चिकित्सा प्रतिपूर्ति फॉर्म भरने में हमारी help करें।\nमुझे call करें।";
   el.innerHTML = `<div class="card"><h2>🩺 चिकित्सा प्रतिपूर्ति Help</h2>
    <p style="font-size:1.05em;line-height:1.6">आपका चिकित्सा प्रतिपूर्ति फॉर्म <b>Admin Team</b> द्वारा भरा जाएगा।</p>
-   <p style="line-height:1.6">Panchayat AI Help Admin Team से <a href="tel:+918707879481"><b>8707879481</b></a> पर संपर्क करें।</p>
+   <p style="line-height:1.6">Panchayat AI Help Admin Team से <a href="tel:+918707879433"><b>8707879433</b></a> पर संपर्क करें।</p>
    <label for="medMsg"><b>संदेश</b></label>
    <textarea id="medMsg" rows="5" style="width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font-size:1em;border-radius:10px;border:1px solid #cfd8dc">${esc(msg)}</textarea>
    <div class="btn-row"><button class="btn" id="medWa" type="button" style="background:#25D366;border-color:#25D366;color:#fff">WhatsApp पर भेजें</button>
-   <a class="btn alt" href="tel:+918707879481">📞 Call करें</a></div></div>`;
+   <a class="btn alt" href="tel:+918707879433">📞 Call करें</a></div></div>`;
   el.querySelector("#medWa").onclick = () => {
     const t = el.querySelector("#medMsg").value.trim() || msg;
     logWa("medical", t);
-    window.open("https://wa.me/918707879481?text=" + encodeURIComponent(t), "_blank");
+    window.open("https://wa.me/918707879433?text=" + encodeURIComponent(t), "_blank");
   };
 }
 function gstNo(el) { if(window.PAI_GST?.mountDetail) { window.PAI_GST.mountDetail(el); S.chatCleanup=()=>window.PAI_GST?.cleanup?.(); } else el.textContent="GST No Detail अभी नहीं खुल रहा। Refresh करें।"; }
@@ -1250,7 +1250,7 @@ async function logWa(kind, text) {
 }
 window.PAI_LOG_WA = logWa;
 document.addEventListener("click", e => {
-  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/918707879481"]');
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/91"]');
   if (a) { let t = ""; try { t = decodeURIComponent((a.href.split("text=")[1] || "").replace(/\+/g, " ")); } catch {} logWa(a.dataset.waKind || "cashbook", t); }
 }, true);
 async function adminWaMsgs(panel) {
