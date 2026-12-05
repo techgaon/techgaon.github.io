@@ -30,7 +30,7 @@ window.PAI_CONFIG = {
     plus:   { label: "Plus मासिक", price: 49, days: 30 },
     yearly: { label: "Plus वार्षिक", price: 499, days: 365 }
   },
-  whatsapp: "919129203268"
+  whatsapp: "919415213754"
 };
 
 
