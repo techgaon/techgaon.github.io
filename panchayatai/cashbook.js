@@ -21,7 +21,7 @@
   const date = value => value?.toDate ? value.toDate().toLocaleString("hi-IN",{timeZone:"Asia/Kolkata"}) : "अभी";
   const chunkId = (fileId, index) => fileId + "_" + String(index).padStart(3,"0");
   const WHATSAPP_MESSAGE = "मैंने अपनी ग्राम पंचायत का स्टेटमेंट उपलोड कर दिया है , हमारी कैशबुक जल्दी बना के अपलोड करें ।";
-  const WHATSAPP_URL = "https://wa.me/918707879481?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+  const WHATSAPP_URL = "https://wa.me/919415213754?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
   const hash = async data => [...new Uint8Array(await crypto.subtle.digest("SHA-256",data))].map(x=>x.toString(16).padStart(2,"0")).join("");
   function errorText(error) {
     if (/permission-denied|insufficient permissions/i.test(error?.code+" "+error?.message)) return "यह सुविधा अभी सर्वर पर सक्रिय नहीं है या इस खाते को अनुमति नहीं मिली है। एडमिन से संपर्क करें।";
@@ -212,7 +212,7 @@
   const sample = () => '<a class="tile cb-option" href="'+SAMPLE+'" download="Sample_Cashbook_Redacted.pdf"><span class="e">📄</span><b>Download Sample Cashbook</b><small>स्वीकृत 13 पेज का नमूना PDF</small></a>';
   function mountSubmitted(el) {
     el.innerHTML='<div class="cb-wrap">'+heading("स्टेटमेंट अपलोड हो गया")+
-      '<section class="card cb-success"><div class="cb-success-tick" role="img" aria-label="अपलोड सफल">✓</div><h2>स्टेटमेंट सफलतापूर्वक अपलोड हो गया है।</h2><p>'+NOTICE+'</p><h3>एडमिन टीम को WhatsApp पर मैसेज भेजें</h3><p class="cb-whatsapp-message">'+esc(WHATSAPP_MESSAGE)+'</p><a class="btn cb-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp पर मैसेज भेजें</a><p class="hint">एडमिन WhatsApp: 9129203268</p><div class="btn-row"><button class="btn alt" type="button" data-go="cashbookDownload">Download Your Cashbook</button><button class="btn alt" type="button" data-go="cashbook">वापस जाएँ</button></div></section></div>';
+      '<section class="card cb-success"><div class="cb-success-tick" role="img" aria-label="अपलोड सफल">✓</div><h2>स्टेटमेंट सफलतापूर्वक अपलोड हो गया है।</h2><p>'+NOTICE+'</p><h3>एडमिन टीम को WhatsApp पर मैसेज भेजें</h3><p class="cb-whatsapp-message">'+esc(WHATSAPP_MESSAGE)+'</p><a class="btn cb-whatsapp" href="'+WHATSAPP_URL+'" target="_blank" rel="noopener noreferrer">WhatsApp पर मैसेज भेजें</a><p class="hint">एडमिन WhatsApp: 9415213754</p><div class="btn-row"><button class="btn alt" type="button" data-go="cashbookDownload">Download Your Cashbook</button><button class="btn alt" type="button" data-go="cashbook">वापस जाएँ</button></div></section></div>';
     el.querySelector('.cb-success').scrollIntoView({block:"start",behavior:"smooth"});
   }
   function mount(el,context) {
