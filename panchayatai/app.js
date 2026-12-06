@@ -363,7 +363,7 @@ function render() {
     window.history.replaceState(null, "", location.pathname + "#admin");
   }
   if (S.blocked) { $("#view").innerHTML = '<div class="card"><h2>Account blocked</h2><p>Please contact the administrator.</p></div>'; chrome(); return; }
-  const V = { home, login, details, profile, letterhead:letterheadScreen, chat, draft, draftEdit, news, plans, history, admin, rti, tools: aiTools, goSearch, igrs, estimate: estimateMB, medHelp, gstCalc, ageCalc, gstRates, gstNo, cashbook:cashbookScreen, cashbookDownload:cashbookDownloadScreen, settings:settingsScreen }[S.view] || home;
+  const V = { home, login, details, profile, letterhead:letterheadScreen, chat, draft, draftEdit, news, plans, history, admin, rti, tools: aiTools, goSearch, igrs, estimate: estimateMB, medHelp, planHelp, gstCalc, ageCalc, gstRates, gstNo, cashbook:cashbookScreen, cashbookDownload:cashbookDownloadScreen, settings:settingsScreen }[S.view] || home;
   stopSpeech();
   const cw = $("#composerWrap"); if (cw) cw.remove();
   $("#view").innerHTML = ""; V($("#view")); chrome();
@@ -451,6 +451,59 @@ function medHelp(el) {
     window.open("https://wa.me/918707879433?text=" + encodeURIComponent(t), "_blank");
   };
 }
+function planHelp(el) {
+  const msg = "नमस्कार।\nमुझे अपनी कार्ययोजना अपलोड करानी है।\nकृपया हमारी help करें।";
+  el.innerHTML = `<div class="card"><h2>📋 कार्ययोजना अपलोड Help</h2>
+   <p style="font-size:1.05em;line-height:1.6">अपनी कार्ययोजना अपलोड कराएं । यह कार्य <b>Admin Team</b> द्वारा किया जाएगा।</p>
+   <p style="line-height:1.6">Panchayat AI Help Admin Team से <a href="tel:+919415213754"><b>9415213754</b></a> पर संपर्क करें।</p>
+   <label for="planMsg"><b>संदेश</b></label>
+   <textarea id="planMsg" rows="5" style="width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font-size:1em;border-radius:10px;border:1px solid #cfd8dc">${esc(msg)}</textarea>
+   <div class="btn-row"><button class="btn" id="planWa" type="button" style="background:#25D366;border-color:#25D366;color:#fff">WhatsApp पर भेजें</button>
+   <a class="btn alt" href="tel:+919415213754">📞 Call करें</a></div></div>`;
+  el.querySelector("#planWa").onclick = () => {
+    const t = el.querySelector("#planMsg").value.trim() || msg;
+    logWa("plan", t);
+    window.open("https://wa.me/919415213754?text=" + encodeURIComponent(t), "_blank");
+  };
+}
+// होम टाइल दिखाना/छिपाना (एडमिन → Tiles). planHelp डिफ़ॉल्ट रूप से छिपा है।
+const TILE_KEYS = { planHelp: { n: "📋 कार्ययोजना अपलोड Help", def: false }, medHelp: { n: "🩺 चिकित्सा प्रतिपूर्ति Help", def: true }, cashbook: { n: "📒 कैशबुक बनवाएँ", def: true } };
+const tileVisible = k => { const v = liveSettings?.tiles?.[k]; return typeof v === "boolean" ? v : TILE_KEYS[k].def; };
+// एडमिन का जवाब: ऐप Inbox + WhatsApp
+const REPLY_TPL = { cashbook: "नमस्कार । मैं पंचायत AI Help टीम से ।\nआपका स्टेटमेंट मिला है अगर कैशबुक चाहिए तो मेकर आईडी पासवर्ड यही भेजिए ।",
+  medical: "नमस्कार । मैं पंचायत AI Help टीम से ।\nआपका चिकित्सा प्रतिपूर्ति संबंधी संदेश मिला है । हम शीघ्र आपसे संपर्क करेंगे ।",
+  plan: "नमस्कार । मैं पंचायत AI Help टीम से ।\nआपका कार्ययोजना अपलोड संबंधी संदेश मिला है । कृपया आवश्यक विवरण यहीं भेजिए ।" };
+function attachReply(card, { uid, phone, kind }) {
+  if (!uid || !card || card.querySelector(".pai-reply")) return;
+  const ph = String(phone || "").replace(/\D/g, "").slice(-10), box = document.createElement("div");
+  box.className = "pai-reply"; box.style.cssText = "margin-top:10px;border-top:1px dashed #cfd8dc;padding-top:8px";
+  box.innerHTML = '<b>✍️ जवाब</b><textarea rows="3" style="width:100%;box-sizing:border-box;margin:6px 0;padding:8px;border-radius:8px;border:1px solid #cfd8dc">' + esc(REPLY_TPL[kind] || REPLY_TPL.cashbook) + '</textarea><div class="btn-row"><button class="btn" type="button" data-r-app>📥 ऐप में जवाब भेजें</button>' +
+    (ph.length === 10 ? '<button class="btn" type="button" data-r-wa style="background:#25D366;border-color:#25D366;color:#fff">WhatsApp पर जवाब</button>' : '<small class="hint">नंबर उपलब्ध नहीं — WhatsApp जवाब संभव नहीं</small>') + '</div><small class="hint" data-r-st></small>';
+  card.appendChild(box);
+  const ta = box.querySelector("textarea"), st = box.querySelector("[data-r-st]");
+  box.querySelector("[data-r-app]").onclick = async () => {
+    const t = ta.value.trim(); if (!t) return;
+    try { await S.db.collection("paiReplies").add({ uid, kind: String(kind || ""), text: t.slice(0, 2000), by: S.user?.email || "", read: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); st.textContent = "✓ उपयोगकर्ता के ऐप Inbox में भेज दिया गया।"; }
+    catch (e) { st.textContent = "भेजा नहीं जा सका: " + e.message; }
+  };
+  const wa = box.querySelector("[data-r-wa]");
+  if (wa) wa.onclick = () => window.open("https://wa.me/91" + ph + "?text=" + encodeURIComponent(ta.value.trim()), "_blank");
+}
+window.PAI_REPLY_ATTACH = attachReply;
+async function loadInbox(box) {
+  if (!box || !S.user || !S.db || S.user.uid === "demo") return;
+  try {
+    const snap = await S.db.collection("paiReplies").where("uid", "==", S.user.uid).limit(30).get();
+    if (snap.empty) return;
+    const docs = snap.docs.sort((a, b) => (b.data().createdAt?.seconds || 0) - (a.data().createdAt?.seconds || 0));
+    const unread = docs.filter(d => !d.data().read).length;
+    box.innerHTML = '<details class="card"' + (unread ? ' open' : '') + '><summary><b>📥 Help टीम के संदेश</b>' + (unread ? ' <span class="new-pulse" style="position:static">' + unread + ' नए</span>' : '') + '</summary>' +
+      docs.map(d => { const m = d.data(), at = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString("hi-IN", { timeZone: "Asia/Kolkata" }) : "";
+        return '<div style="border-top:1px solid #e3e8ef;padding:8px 0' + (m.read ? '' : ';font-weight:600') + '"><small>' + esc(at) + '</small><p style="white-space:pre-wrap;margin:4px 0">' + esc(m.text || "") + '</p></div>'; }).join("") + '</details>';
+    box.querySelector("details").addEventListener("toggle", e => { if (e.target.open) docs.filter(d => !d.data().read).forEach(d => d.ref.update({ read: true }).catch(() => {})); }, { once: true });
+    if (unread) docs.filter(d => !d.data().read).forEach(d => d.ref.update({ read: true }).catch(() => {}));
+  } catch (e) { console.warn("Inbox load failed", e); }
+}
 function gstNo(el) { if(window.PAI_GST?.mountDetail) { window.PAI_GST.mountDetail(el); S.chatCleanup=()=>window.PAI_GST?.cleanup?.(); } else el.textContent="GST No Detail अभी नहीं खुल रहा। Refresh करें।"; }
 function estimateMB(el) { if(window.PAI_ESTIMATE && window.PAI_ESTIMATE.mount) window.PAI_ESTIMATE.mount(el); else el.textContent="Estimate Calculator could not load. Refresh and try again."; }
 function igrs(el){
@@ -473,10 +526,12 @@ function home(el) {
    </div>
   ${!S.user && S.authReady ? `<div class="card"><b>पंचायत निवासी के रूप में जारी रखें। अधिकारी, कर्मचारी या प्रधान अपनी भूमिका My Profile में चुन सकते हैं।</b>
    <div class="btn-row"><button class="gbtn" id="homeGoogleLogin" type="button">${googleIcon()} Continue with Google</button></div></div>` : ""}
+  ${S.user ? '<div id="paiInbox"></div>' : ''}
   <div class="home-options">
     <div class="grid draft-grid home-feature-pair pai-office-tiles">
       <button class="tile cashbook-home-tile pai-home-tile" data-go="cashbook"><span class="new-pulse">NEW</span><span class="e pai-home-icon"><svg class="pai-tile-svg cb-book-svg" viewBox="0 0 96 96" aria-hidden="true"><rect x="20" y="14" width="57" height="69" rx="7" fill="#27896d" stroke="#17624f" stroke-width="2"/><path d="M28 15v67" stroke="#a4ead4" stroke-width="4"/><g class="cb-book-page"><rect x="36" y="25" width="31" height="42" rx="3" fill="#f2fff9"/><path d="M42 35h19m-19 8h19m-19 8h12" stroke="#76bba6" stroke-width="3" stroke-linecap="round"/></g><circle cx="68" cy="73" r="14" fill="#d6f9e5" stroke="#74bd9a" stroke-width="2"/><path d="m61 73 5 5 10-12" fill="none" stroke="#1a8655" stroke-width="4" stroke-linecap="round"/></svg></span><b>कैशबुक बनवाएँ</b><small>स्टेटमेंट अपलोड करें और 10 मिनट में कैशबुक पाएँ</small></button>
       <button class="tile med-help-tile home-ai-new" data-go="medHelp" style="position:relative"><span class="new-pulse">NEW</span><span class="e">🩺</span><b>चिकित्सा प्रतिपूर्ति Help</b></button>
+      <button class="tile plan-help-tile home-ai-new" data-go="planHelp" style="position:relative"><span class="new-pulse">NEW</span><span class="e">📋</span><b>कार्ययोजना अपलोड Help</b><small>अपनी कार्ययोजना अपलोड कराएं ।</small></button>
       <button class="tile ai-tile" data-go="chat"><span class="e pai-ai-logo"><img src="ai-help-icon.svg?v=20261121-generic-ai2" alt="" width="53" height="53" decoding="async"></span><b>AI Help</b><small>UP के नियम व पंचायत कार्य</small></button>
       <button class="tile ai-tile" data-go="tools"><span class="e">🧰</span><b>AI Tools</b><small>10 conversion tools</small></button>
       <button class="tile go-search-tile" type="button" data-go="goSearch"><span class="e">📚</span><b>GO Search</b><small>Search GO · Original PDF</small></button>
@@ -497,6 +552,8 @@ function home(el) {
   </div>${GOV_SOURCES_HTML}`;
   const homeGoogleLogin = el.querySelector("#homeGoogleLogin");
   if (homeGoogleLogin) homeGoogleLogin.onclick = startGoogleLogin;
+  Object.keys(TILE_KEYS).forEach(k => { if (!tileVisible(k)) el.querySelectorAll('.home-options [data-go="' + k + '"]').forEach(t => t.remove()); });
+  loadInbox(el.querySelector("#paiInbox"));
   window.PAI_DASH?.mount(el, {
     profile:p,user:S.user,drafts:draftsFor(p?.role||"resident"),
     roleName:p?(ROLES[p.role]||ROLES.resident).n:"",
@@ -1255,10 +1312,21 @@ document.addEventListener("click", e => {
 }, true);
 async function adminWaMsgs(panel) {
   const snap = await S.db.collection("paiWaMessages").orderBy("createdAt", "desc").limit(200).get();
-  const kinds = { medical: "🩺 चिकित्सा प्रतिपूर्ति", cashbook: "📒 कैशबुक" };
+  const kinds = { medical: "🩺 चिकित्सा प्रतिपूर्ति", cashbook: "📒 कैशबुक", plan: "📋 कार्ययोजना" };
   panel.innerHTML = '<div class="card"><h3>💬 WhatsApp संदेश (' + snap.size + ')</h3><p class="hint">उपयोगकर्ता द्वारा "WhatsApp पर भेजें" दबाने पर यहाँ दर्ज होता है — नाम व नंबर उनकी प्रोफ़ाइल से।</p></div>' +
     (snap.empty ? '<div class="card">अभी कोई संदेश नहीं।</div>' : snap.docs.map(d => { const m = d.data(); const at = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString("hi-IN", { timeZone: "Asia/Kolkata" }) : "";
       return '<div class="card"><b>' + esc(kinds[m.kind] || m.kind || "") + '</b> · <small>' + esc(at) + '</small><p>👤 ' + esc(m.name || "—") + ' · 📞 ' + (m.phone ? '<a href="tel:+91' + esc(m.phone) + '">' + esc(m.phone) + '</a>' : '—') + ' · ' + esc(m.email || "") + '</p><p style="white-space:pre-wrap;margin:6px 0 0">' + esc(m.text || "") + '</p></div>'; }).join(""));
+  const cards = panel.querySelectorAll(".card");
+  snap.docs.forEach((d, i) => { const m = d.data(); attachReply(cards[i + 1], { uid: m.uid, phone: m.phone, kind: m.kind }); });
+}
+async function adminTiles(panel) {
+  panel.innerHTML = '<div class="card"><h3>🧩 होम टाइल दिखाएँ / छिपाएँ</h3><p class="hint">बदलाव तुरंत सभी उपयोगकर्ताओं के होम पेज पर लागू होगा।</p>' +
+    Object.entries(TILE_KEYS).map(([k, t]) => '<label style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #e3e8ef"><input type="checkbox" data-tile="' + k + '"' + (tileVisible(k) ? ' checked' : '') + ' style="width:22px;height:22px"> <b>' + esc(t.n) + '</b> <small data-tile-st="' + k + '">' + (tileVisible(k) ? 'दिख रहा है' : 'छिपा है') + '</small></label>').join("") + '</div>';
+  panel.querySelectorAll("[data-tile]").forEach(c => c.onchange = async () => {
+    const st = panel.querySelector('[data-tile-st="' + c.dataset.tile + '"]');
+    try { await settingsRef().set({ tiles: { [c.dataset.tile]: c.checked } }, { merge: true }); st.textContent = c.checked ? "दिख रहा है ✓" : "छिपा है ✓"; }
+    catch (e) { c.checked = !c.checked; st.textContent = "सेव नहीं हुआ: " + e.message; }
+  });
 }
 function googleIcon() {
   return '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" height="20" alt="">';
@@ -1346,12 +1414,12 @@ function payUI(id) {
 
 async function admin(el) {
   if (!isAdmin()) { S.after = 'admin'; el.innerHTML = '<div class="card"><h2>Admin login</h2><p>Sign in with the administrator Google account.</p><button class="gbtn" data-go="login">' + googleIcon() + ' Continue with Google</button></div>'; return; }
-  el.innerHTML = '<h2>Admin</h2><div class="seg"><button data-panel="overview">Visitors</button><button data-panel="limits">Limits</button><button data-panel="plans">Plans</button><button data-panel="coupons">Coupons</button><button data-panel="users">Users</button><button data-panel="payments">Payments</button><button data-panel="design">🎨 Design</button><button data-panel="aiStatus">AI Status</button><button data-panel="cashbooks">📒 Cashbook</button><button data-panel="waMsgs">💬 WhatsApp संदेश</button><button data-panel="roles">पद दिखाएँ / बंद करें</button></div><div id="adminPanel"></div>';
+  el.innerHTML = '<h2>Admin</h2><div class="seg"><button data-panel="overview">Visitors</button><button data-panel="limits">Limits</button><button data-panel="plans">Plans</button><button data-panel="coupons">Coupons</button><button data-panel="users">Users</button><button data-panel="payments">Payments</button><button data-panel="design">🎨 Design</button><button data-panel="aiStatus">AI Status</button><button data-panel="cashbooks">📒 Cashbook</button><button data-panel="waMsgs">💬 WhatsApp संदेश</button><button data-panel="tiles">🧩 Tiles</button><button data-panel="roles">पद दिखाएँ / बंद करें</button></div><div id="adminPanel"></div>';
   el.querySelectorAll('[data-panel]').forEach(b => b.onclick = async () => {
     el.querySelectorAll('[data-panel]').forEach(x => x.classList.toggle('on', x === b));
     S.chatCleanup?.(); S.chatCleanup=null;
     const panel = $("#adminPanel"); panel.dataset.panel=b.dataset.panel;panel.innerHTML = '<p class="typing">Loading…</p>';
-    try { await ({ overview: adminOverview, limits: adminLimits, plans: adminPlans, coupons: adminCoupons, users: adminUsers, payments: adminPayments, design:adminDesign, aiStatus:adminAIStatus, cashbooks:adminCashbooks, waMsgs:adminWaMsgs, roles:adminRoles }[b.dataset.panel])(panel); }
+    try { await ({ overview: adminOverview, limits: adminLimits, plans: adminPlans, coupons: adminCoupons, users: adminUsers, payments: adminPayments, design:adminDesign, aiStatus:adminAIStatus, cashbooks:adminCashbooks, waMsgs:adminWaMsgs, tiles:adminTiles, roles:adminRoles }[b.dataset.panel])(panel); }
     catch (e) { panel.innerHTML = '<div class="card">Admin data could not load. Please try again.</div>'; console.error(e); }
   });
   el.querySelector('[data-panel="overview"]').click();
@@ -1581,7 +1649,7 @@ async function adminPayments(panel) {
   });
 }
 
-const publicViews = ['home', 'login', 'profile', 'chat', 'draft', 'draftEdit', 'letterhead', 'plans', 'history', 'admin', 'rti', 'tools', 'estimate', 'gstCalc', 'medHelp', 'ageCalc', 'gstRates', 'gstNo', 'cashbook', 'cashbookDownload', 'settings', 'goSearch', 'igrs'];
+const publicViews = ['home', 'login', 'profile', 'chat', 'draft', 'draftEdit', 'letterhead', 'plans', 'history', 'admin', 'rti', 'tools', 'estimate', 'gstCalc', 'medHelp', 'planHelp', 'ageCalc', 'gstRates', 'gstNo', 'cashbook', 'cashbookDownload', 'settings', 'goSearch', 'igrs'];
 const initialView = location.hash.slice(1);
 if (publicViews.includes(initialView)) S.view = initialView;
 window.addEventListener('hashchange', () => {
