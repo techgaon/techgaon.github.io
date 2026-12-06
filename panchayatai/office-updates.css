@@ -30,3 +30,6 @@
 .inline-draft-paper table[data-pai-signature] td{vertical-align:top;white-space:normal;word-break:normal;overflow-wrap:break-word}
 .inline-draft-paper table[data-pai-signature] td:last-child{text-align:right}
 @media(max-width:430px){.inline-draft-paper [data-pai-office-header="1"] h2{font-size:16px}.inline-draft-paper [data-pai-office-header="1"] p{font-size:13px}}
+
+/* A4 पृष्ठ जैसा ड्राफ्ट (स्क्रीन पर) — 210×297 अनुपात, 20 mm जैसा मार्जिन */
+@media screen{.inline-draft-paper{box-sizing:border-box;width:100%;max-width:210mm;min-height:min(calc((100vw - 56px) * 1.414),297mm);height:auto;margin:6px auto;padding:clamp(16px,7vw,20mm) clamp(14px,6vw,20mm);border:1px solid #d9e1ec;border-radius:3px;box-shadow:0 3px 18px rgba(11,42,74,.13);font-size:clamp(13.5px,3.5vw,16px);line-height:1.8}}
