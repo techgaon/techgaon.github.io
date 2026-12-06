@@ -165,7 +165,7 @@
       ()=>Boolean(window.html2pdf));
     const root=document.createElement("div");
     root.className="pai-export-stage pai-excel-print";
-    root.style.cssText="position:fixed;left:0;top:0;width:1120px;background:#fff;color:#223247;padding:18px;z-index:-1;pointer-events:none;font-family:Noto Sans Devanagari,Arial,sans-serif;font-size:12px";
+    root.style.cssText="position:relative;width:1120px;background:#fff;color:#223247;padding:18px;z-index:-1;pointer-events:none;font-family:Noto Sans Devanagari,Arial,sans-serif;font-size:12px";
     for(let index=0;index<sheets.length;index++){
       const sheet=sheets[index];
       const section=document.createElement("section");
@@ -178,7 +178,9 @@
           (idx===0?"#e9f2fc":"#ffffff")+'">'+esc(row[i]??"")+'</td>').join("")+'</tr>').join("")+'</table>';
       root.appendChild(section);
     }
-    document.body.appendChild(root);
+    const stage=document.createElement("div");
+    stage.style.cssText="position:fixed;left:0;top:0;width:1120px;z-index:-1;pointer-events:none;background:#fff";
+    stage.appendChild(root);document.body.appendChild(stage);
     try{
       update(progress,"PDF pages तैयार किए जा रहे हैं…",65);
       if(document.fonts?.ready)await document.fonts.ready;
@@ -192,7 +194,7 @@
       if(!result||result.size<500)throw Error("PDF बन नहीं सका।");
       return {blob:result,ext:".pdf",
         note:"Excel की दिखाई देने वाली Cell Values को PDF Table में रखा गया है; Formulas, Charts, merged cells या मूल Page Layout पूरी तरह सुरक्षित नहीं रहते।"};
-    }finally{root.remove();}
+    }finally{stage.remove();}
   }
   async function excelToWord(file,helpers,progress,loaded){
     const X=await loadXlsx(helpers);
