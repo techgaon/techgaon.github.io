@@ -81,15 +81,22 @@
     let worker;
     try{
       progress("स्थानीय Hindi/English OCR मॉडल लोड हो रहा है…");
-      worker=await T.createWorker(["hin","eng"],1,options);
+      worker=await T.createWorker(["eng","hin"],1,options);
     }catch(e){
       console.warn("Local OCR unavailable; using network fallback",e);
       progress("वैकल्पिक Hindi OCR मॉडल लोड हो रहा है…");
-      worker=await T.createWorker(["hin","eng"],1,{...options,langPath:"https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@main",gzip:false});
+      worker=await T.createWorker(["eng","hin"],1,{...options,langPath:"https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@main",gzip:false});
     }
     try{await worker.setParameters({preserve_interword_spaces:"1",user_defined_dpi:"300"});}
     catch(e){console.warn("OCR parameter not available",e);}
     return worker;
+  }
+  // OCR की आम गलतियाँ: पूर्ण विराम "|" → "।", रुपये का "¥" → "₹"
+  function fixOcr(t){
+    return String(t||"").normalize("NFC")
+      .replace(/([\u0900-\u097F])\s*[|]/g,"$1 ।")
+      .replace(/¥\s?(?=\d)/g,"₹")
+      .replace(/[ \t]+\n/g,"\n").trim();
   }
   async function readImage(image,progress) {
     let worker=null,prepared=null;
@@ -115,7 +122,7 @@
       // For photographs without actual writing, Tesseract sometimes returns
       // low-confidence visual noise as characters; do not export that guess.
       const answer=await worker.recognize(prepared||image);
-      const text=(answer.data?.text||"").normalize("NFC").trim();
+      const text=fixOcr(answer.data?.text||"");
       const confidence=Number(answer.data?.confidence);
       if(!text || (Number.isFinite(confidence) && confidence >= 0 && confidence < 25))return "";
       return text;
@@ -157,7 +164,7 @@
           try {
             await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
             const result=await worker.recognize(canvas);
-            text=(result.data.text || "").trim();
+            text=fixOcr(result.data.text || "");
           } finally {canvas.width=0;canvas.height=0;}
         }
         pages.push("पृष्ठ "+pageNum+"\n"+(text.trim() || "[इस पृष्ठ का टेक्स्ट पढ़ा नहीं जा सका]"));
