@@ -284,6 +284,7 @@
         const u=people[r.uid]||{},p=document.createElement("p");p.className="cb-user";
         p.innerHTML='👤 <b>'+esc(u.name||u.nameHindi||"—")+'</b> · 📞 '+(u.phone?'<a href="tel:+91'+esc(u.phone)+'">'+esc(u.phone)+'</a>':'—');
         card.querySelector("h3")?.after(p);
+        window.PAI_REPLY_ATTACH?.(card,{uid:r.uid,phone:u.phone,kind:"cashbook"});
       }
     }
     const draw=()=>{
