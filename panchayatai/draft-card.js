@@ -10,7 +10,7 @@
    if(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','SVG','MATH','IMG','LINK','META'].includes(el.tagName)){el.remove();continue;}
    if(!allowed.has(el.tagName)){el.replaceWith(...el.childNodes);continue;}
    const align=el.style.textAlign,bold=el.style.fontWeight,italics=el.style.fontStyle;
-   const date=el.getAttribute('data-pai-date'),signature=el.getAttribute('data-pai-signature'),officeHeader=el.getAttribute('data-pai-office-header');
+   const date=el.getAttribute('data-pai-date'),signature=el.getAttribute('data-pai-signature'),officeHeader=el.getAttribute('data-pai-office-header'),signBox=el.getAttribute('data-pai-sign'),refRow=el.getAttribute('data-pai-ref');
    const span=el.getAttribute('colspan'),rowspan=el.getAttribute('rowspan');
    for(const a of Array.from(el.attributes))el.removeAttribute(a.name);
    if(['left','right','center','justify'].includes(align))el.style.textAlign=align;
@@ -18,6 +18,8 @@
    if(/^\d{2}\/\d{2}\/\d{4}$/.test(date||''))el.setAttribute('data-pai-date',date);
    if(signature==='1'&&el.tagName==='TABLE')el.setAttribute('data-pai-signature','1');
    if(officeHeader==='1'&&el.tagName==='DIV')el.setAttribute('data-pai-office-header','1');
+   if(signBox==='1'&&el.tagName==='DIV')el.setAttribute('data-pai-sign','1');
+   if(refRow==='1'&&el.tagName==='TABLE')el.setAttribute('data-pai-ref','1');
    if(italics==='italic')el.style.fontStyle='italic';
    if(/^(?:[1-9]|[1-4][0-9])$/.test(span||''))el.setAttribute('colspan',span);
    if(/^(?:[1-9]|[1-4][0-9])$/.test(rowspan||''))el.setAttribute('rowspan',rowspan);
@@ -56,7 +58,7 @@
   host.style.cssText='position:absolute;left:0;top:0;z-index:-9999;pointer-events:none;width:170mm;background:#fff';host.appendChild(clone);document.body.appendChild(host);
   try{
    onProgress(25);
-   const worker=window.html2pdf().set({margin:[20,20,20,20],image:{type:'jpeg',quality:.98},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0,useCORS:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','h2','h3','table[data-pai-signature]','[data-pai-office-header]']}}).from(clone).toCanvas();
+   const worker=window.html2pdf().set({margin:[20,20,20,20],image:{type:'jpeg',quality:.98},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollX:0,scrollY:0,useCORS:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','h2','h3','table[data-pai-signature]','[data-pai-sign]','[data-pai-office-header]']}}).from(clone).toCanvas();
    await worker;onProgress(65);await worker.toPdf();
    const pdf=await worker.get('pdf');if(!pdf.internal.getNumberOfPages())throw Error('PDF खाली है।');
    onProgress(90);const bytes=pdf.output('arraybuffer');if(bytes.byteLength<900)throw Error('PDF सही नहीं बन सकी।');
