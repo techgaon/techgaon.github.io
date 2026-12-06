@@ -1,4 +1,4 @@
-import { request as draftRequest, render as renderDraft } from './drafting-core.mjs?v=20261125-english-profile5';
+import { request as draftRequest, render as renderDraft } from './drafting-core.mjs?v=20261206-a4full1';
 /* पंचायत AI — Gemini (Firebase AI Logic, Spark/निःशुल्क प्लान पर चलता है; API key Firebase में सुरक्षित) */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-ai.js";
@@ -160,7 +160,7 @@ async function draft(b) {
   const prepared=draftRequest(b);
   const source=[String(b.points||""),...(b.att||[]).filter(x=>x.text).map(x=>String(x.text))].join("\n");
   let previousError=null;
-  for(let attempt=0;attempt<2;attempt++){
+  for(let attempt=0;attempt<3;attempt++){
     const guidance=attempt===0?"":"\nपिछला प्रारूप अस्वीकृत हुआ: "+String(previousError?.message||"अधूरा प्रारूप")+
       "। अब बिना कोई अप्रमाणित नाम, तारीख, दंड, संख्या, तथ्य, प्रतिलिपि या अलग GP गढ़े पुनः JSON बनाएं।";
     const userText=prepared.prompt+guidance;
@@ -188,7 +188,7 @@ async function draft(b) {
     if(originalEvidence!==payload.evidence.length)
       payload.missing.push("स्रोत से शब्दशः सत्यापित न होने वाले AI संदर्भ हटाए गए हैं; तथ्य जाँचें।");
     try{return {...renderDraft(payload,b),provider:generated.provider,fallback:generated.fallback};}
-    catch(e){previousError=e;if(attempt===1)break;}
+    catch(e){previousError=e;if(attempt===2)break;}
   }
   throw previousError||Error("Draft could not be generated. कृपया निर्देश दोबारा लिखें।");
 }
