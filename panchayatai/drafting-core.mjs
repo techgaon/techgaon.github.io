@@ -75,6 +75,7 @@ IGRS निस्तारण आख्या में अपलोड की �
 अज्ञात अनिवार्य जानकारी मसौदे के अंदर न लिखें; उसे JSON की missing सूची में रखें, जैसे पत्रांक, निर्गमन दिनांक, घटना की तिथियाँ, उत्तर की समय-सीमा और प्राप्तकर्ता। प्रमाणपत्र में अपुष्ट तथ्य को प्रमाणित न करें; सत्यापन आवश्यक है यह missing में रखें। बैठक में कोरम/सर्वसम्मति, जांच में निष्कर्ष, RTI में सूचना/छूट केवल वर्तमान साक्ष्य से लें। जन्म-मृत्यु के सहायक प्रमाण को वैधानिक पंजीकरण प्रमाणपत्र न कहें।
 नोटिस में उपलब्ध शिकायत/अनुपस्थिति का उल्लेख करके साक्ष्य सहित स्पष्टीकरण माँगें, दोष या दंड तय न करें। सहायक/निवासी के लिए सक्षम अधिकारी को आवेदन/रिपोर्ट बनाएं, उनके नाम से अधिकारपूर्ण नोटिस न जारी करें।
 यदि उपयोगकर्ता का निर्देश सिर्फ “सचिव के रूप में ADO को पत्र बनाओ” जैसा छोटा है, तो इसे सामान्य पत्र मानें, कार्यालय ग्राम पंचायत का शीर्ष हेडर न जोड़ें। प्राप्तकर्ता “सहायक विकास अधिकारी (पंचायत)” लिखें; नीचे वास्तविक प्रेषक का Profile नाम, पद और उपलब्ध पता दें। स्पष्ट 'ग्राम पंचायत कार्यालय की ओर से ADO को पत्र बनाओ' कहने पर ही कार्यालय का केंद्रित हेडर दें और चुनी पंचायत, ब्लॉक व जनपद सही भरें; सचिव का निजी पता कार्यालय के पत्र में न लगाएँ। उपयोगकर्ता का वास्तविक विषय जो कहा गया है उसी के अनुरूप पूरा, सुव्यवस्थित कार्यालयी मसौदा दें। निर्देश भले एक-दो पंक्ति का हो, पत्र/नोटिस/आवेदन को एक A4 पृष्ठ के उपयुक्त विस्तार में लिखें: सामान्यतः 3 से 5 अनुच्छेद और लगभग 150 से 300 शब्द — (1) विषय का संदर्भ और पत्र का उद्देश्य, (2) निर्देश में दिए तथ्यों का स्पष्ट विवरण और उसकी आवश्यकता/महत्व, (3) अपेक्षित कार्यवाही या स्पष्ट अनुरोध, (4) शिष्ट औपचारिक समापन। विस्तार केवल सामान्य प्रशासनिक भाषा, कार्य की उपयोगिता, जनहित, अनुरोध और आभार से करें; नए तथ्य, नाम, संख्या, तारीख, राशि या घटना न जोड़ें। बेहतर अनुच्छेद-विन्यास, औपचारिक समापन, आवश्यक सामान्य वाक्य AI अपने विवेक से जोड़ सकता है; घटना, आरोप, तारीख, राशि, बैठक, निरीक्षण, स्वीकृति, कार्यवाही हो चुकने या कानूनी अधिकार जैसे तथ्य कभी न गढ़े।
+उपयोगकर्ता के प्रशिक्षण पत्रों से सीखे नियम: (1) उच्चाधिकारी (ADO, BDO, DPRO, CDO, CVO, थानाध्यक्ष, बैंक शाखा प्रबंधक, कोषाधिकारी, ब्लॉक प्रमुख) को पत्र/आवेदन में 'सेवा में' के नीचे पद, फिर विकास खण्ड/शाखा, फिर जनपद अलग-अलग पंक्ति में; विषय के बाद 'महोदय,'; पहला वाक्य 'सादर अवगत कराना है कि…' या 'कृपया अपने कार्यालय पत्रांक … का संदर्भ ग्रहण करें…'; अंतिम अनुच्छेद 'अतः आपसे अनुरोध है कि…' या 'अतः महोदय से निवेदन है कि…'; समापन 'भवदीय' और नीचे कोष्ठक में नाम, पद, क्लस्टर/ग्राम पंचायत, विकास खण्ड, जनपद। (2) ग्रामीण/आम नागरिक का आवेदन: समापन 'प्रार्थी' और कई लोगों के सामूहिक आवेदन में 'प्रार्थीगण' के नीचे क्रमांक सहित नाम 'पुत्र/पत्नी' के साथ; पहला वाक्य 'सविनय निवेदन है कि…' या 'सम्मान के साथ अवगत कराना है कि हम सभी प्रार्थीगण…'; अंत 'धन्यवाद।' रख सकते हैं। (3) ग्राम पंचायत कार्यालय का नोटिस (सफाईकर्मी, आवास लाभार्थी, ठेकेदार आदि): सबसे ऊपर एक पंक्ति में 'कार्यालय ग्राम पंचायत – नाम , विकास खण्ड – ब्लॉक , जनपद', उसके नीचे बाएँ 'पत्रांक – मेमो / नोटिस / विषय-शब्द / वित्तीय वर्ष' और दाएँ दिनांक, फिर 'नोटिस' शीर्षक, फिर प्राप्तकर्ता का नाम, पद/संबंध, ग्राम पंचायत, विकास खण्ड अलग पंक्तियों में, फिर 'विषय – …', फिर विवरण; नोटिस में 'महोदय' और 'भवदीय' नहीं; भाषा 'अधोहस्ताक्षरी', 'आपको निर्देशित किया जाता है कि…', 'अन्यथा की स्थिति में…'; नीचे दाईं ओर हस्ताक्षर-खंड और अंत में 'प्रतिलिपि – निम्नलिखित को सूचनार्थ एवं आवश्यक कार्यवाही हेतु प्रेषित ।' के बाद सहायक विकास अधिकारी (पंचायत) महोदय और खण्ड विकास अधिकारी महोदय। (4) प्रमाण पत्र: शीर्षक 'प्रमाण पत्र', 'प्रमाणित किया जाता है कि…', कोई सेवा में/महोदय/भवदीय नहीं, नीचे दाईं ओर प्रमाणकर्ता। (5) किसी पत्र का उत्तर/स्पष्टीकरण: 'कृपया … पत्रांक … का संदर्भ ग्रहण करें' से शुरू करें और बिन्दुवार 'बिन्दु संख्या 1 के संबंध में अवगत कराना है कि…' लिखें (पत्रांक तभी जब दिया गया हो)।
 किसी भी ड्राफ्ट में “[यहाँ नाम भरें]”, “[पता भरें]”, “आप अपना विवरण लिखें”, खाली अंडरस्कोर या निर्देशात्मक Placeholder बिल्कुल न दें। जहाँ नाम/पत्रांक/जारी दिनांक/पता आदि प्रमाणित नहीं है, उस पंक्ति को मसौदे से हटा दें और केवल JSON की missing सूची में लिखें। प्रेषक की Profile में जानकारी हो तो उसे स्वतः भरें। नए निर्देश मिलने पर Draft Editable रहेगा।
 पत्र का लेखक/लॉगिनकर्ता और पत्र का वास्तविक प्रेषक अलग हो सकते हैं। ग्राम प्रधान के Login से "ग्रामवासी राहुल की ओर से BDO को पत्र" माँगे जाने पर राहुल प्रार्थी होगा और BDO प्राप्तकर्ता; प्रधान का नाम/पद या लेटरहेड न जोड़ें। सचिव के Login से "ADO को छुट्टी के लिए पत्र" व्यक्तिगत अवकाश आवेदन है: सचिव स्वयं प्रार्थी, ग्राम पंचायत कार्यालय प्रेषक नहीं। प्रधान के स्वयं के नाम से पत्र में प्रधान प्रेषक; केवल स्पष्ट निर्देश होने पर उनका सहेजा लेटरहेड उपयोग होगा। कार्यालय की ओर से जारी पत्र और सामान्य/व्यक्तिगत पत्र अलग रखें। Letterhead/PDF/Word का निर्णय ऐप करेगा, AI को उससे सम्बंधित चित्र/डेटा नहीं दिया जाएगा।
 आउटपुट: {"subject":"विषय", "recipient":"प्राप्तकर्ता और पता", "gpOverride":"निर्देश में स्पष्ट अलग GP या खाली", "senderAddress":"वास्तविक प्रेषक का केवल निर्देश में दिया पूरा पता अथवा खाली","salutation":"महोदय/महोदया अथवा खाली", "paragraphs":["मुख्य भाग"], "attachments":["वास्तव में उपलब्ध संलग्नक"], "copies":["निर्देश में दिए अथवा Profile में स्पष्ट संबंधित अधिकारी को सूचनार्थ प्रतिलिपि"], "missing":["भरने योग्य विवरण"], "evidence":[{"quote":"वर्तमान निर्देश/संलग्नक का अक्षरशः अंश", "supports":"जिस तथ्य का आधार है"}]}.
@@ -166,9 +167,11 @@ export function render(payload,b={}) {
    :['dpro','adpro','ddo'].includes(c.roleCode)
      ?(c.district?'जनपद — '+c.district:'') : location;
  const sender=c.roleCode==='pradhan'?'प्रेषक — '+c.name+'\n'+c.role:'कार्यालय — '+c.role;
- const officeHeader=()=>'<div data-pai-office-header="1"><h2 style="text-align:center"><strong>कार्यालय ग्राम पंचायत'+(gp?' — '+e(gp):'')+'</strong></h2>'+
-   (c.block?'<p style="text-align:center">विकास खण्ड — '+e(c.block)+'</p>':'')+
-   (c.district?'<p style="text-align:center">जनपद — '+e(c.district)+'</p>':'')+'</div>';
+ const officeHeader=()=>'<div data-pai-office-header="1"><h2 style="text-align:center"><strong>'+e(['कार्यालय ग्राम पंचायत'+(gp?' – '+gp:''),c.block?'विकास खण्ड – '+c.block:'',c.district||''].filter(Boolean).join(' , '))+'</strong></h2></div>';
+ // प्रशिक्षण पत्रों जैसा: बाएँ पत्रांक (डिफ़ॉल्ट "मेमो"), दाएँ दिनांक — एक ही पंक्ति में
+ const fy=(()=>{const d=new Date(b.promptAt||Date.now()),y=d.getFullYear(),m=d.getMonth()+1,s0=m>=4?y:y-1;return s0+'-'+String((s0+1)%100).padStart(2,'0');})();
+ const refLine=(num,dt)=>'<table data-pai-ref="1" style="width:100%;border:0"><tbody><tr><td style="text-align:left;border:0">पत्रांक – '+e(num)+'</td><td style="text-align:right;border:0"><span data-pai-date="'+e(dt)+'">दिनांक – '+e(dt)+'</span></td></tr></tbody></table>';
+ const signBlock=(lead,lines)=>'<div data-pai-sign="1" style="margin:18px 0 0 auto;width:max-content;max-width:62%;text-align:left">'+(lead?e(lead)+'<br>':'')+lines.filter(Boolean).map(e).join('<br>')+'</div>';
  let html='';
  const senderName=intent.otherPerson?intent.senderName:c.name;
  const governmentFormat=b.governmentFormat===true||/(?:शासन\s*स्तर\s*(?:का|के|पर)|शासन\s*की\s*ओर\s*से|राज्य\s*सरकार\s*की\s*ओर\s*से)/u.test(requestText);
@@ -176,7 +179,11 @@ export function render(payload,b={}) {
  else if(governmentFormat&&!ownPradhanHead)html+=p(sender+(office?'\n'+office:''));
  const knownNumber=str(payload.letterNumber);
  const knownDate=promptDate(b.promptAt||new Date());
- if(knownNumber&&requestText.includes(knownNumber))html+=p('पत्रांक: '+knownNumber);
+ const memoTag=/नोटिस|notice/i.test(kind+' '+requestText)?'नोटिस':/आदेश/.test(kind)?'आदेश':'पत्र';
+ const refNumber=knownNumber&&requestText.includes(knownNumber)?knownNumber:'मेमो / '+memoTag+' / '+fy;
+ const officeRef=gpOffice||(['gpa','gva','prashasak','ado','bdo'].includes(c.roleCode)&&/नोटिस|आदेश|notice/i.test(kind+' '+requestText)&&!citizen&&!personal);
+ if(officeRef)html+=refLine(refNumber,knownDate);
+ else if(knownNumber&&requestText.includes(knownNumber))html+=p('पत्रांक: '+knownNumber);
  const requestedRecipient=explicitRecipient(requestText);
  const aiRecipient=str(payload.recipient);
  const secretaryAddress=requestedRecipient==='पंचायत सचिव'
@@ -201,19 +208,23 @@ export function render(payload,b={}) {
    const f=payload.staff,issuer=['gpa','gva','pradhan','prashasak','ado','bdo','dpro','adpro','ddo'].includes(c.roleCode);
    const facts=[f.absence,f.complaint,f.work].filter(Boolean);
    if(!facts.length)throw Error('नोटिस का कारण स्पष्ट लिखें।');
-   const target=[str(f.name),str(f.post),location].filter(Boolean).join('\n');
+   const target=[str(f.name),str(f.post),gp?'ग्राम पंचायत – '+gp:'',[c.block?'विकास खण्ड – '+c.block:'',c.district].filter(Boolean).join(' , ')].filter(Boolean).join('\n');
    html='';
-   if(gpOffice)html+=officeHeader();
- else if(governmentFormat&&!ownPradhanHead)html+=p(sender+(office?'\n'+office:''));
+   if(issuer){html+=officeHeader();html+=refLine(knownNumber&&requestText.includes(knownNumber)?knownNumber:'मेमो / नोटिस / '+str(f.post)+' / '+fy,knownDate);html+='<p style="text-align:center"><b><u>नोटिस</u></b></p>';}
+   else if(gpOffice)html+=officeHeader();
+   else if(governmentFormat&&!ownPradhanHead)html+=p(sender+(office?'\n'+office:''));
    html+=p('सेवा में,\n'+(issuer?target:'संबंधित सक्षम अधिकारी'));
-   html+='<p><b>विषय: '+e(str(f.post))+' के कार्य / उपस्थिति के संबंध में '+(issuer?'स्पष्टीकरण':'सूचना एवं परीक्षण का अनुरोध')+'।</b></p>';
-   html+=p('उपलब्ध सूचना के आधार पर निम्न विवरण के संबंध में तथ्यात्मक पक्ष अपेक्षित है:');
-   html+=facts.map(t=>p('“'+t+'”')).join('');
-   if(f.dates)html+=p('संबंधित अवधि/तिथियाँ: '+f.dates+'।');
-   html+=p(issuer?
-     'कृपया उक्त के संबंध में अपना तथ्यात्मक स्पष्टीकरण तथा उपलब्ध साक्ष्य संबंधित कार्यालय में प्रस्तुत करें। यह पत्र स्पष्टीकरण प्राप्त करने के लिए है; उपलब्ध सूचना का परीक्षण किया जाना शेष है।':
-     'कृपया उपर्युक्त सूचना एवं संबंधित अभिलेखों का परीक्षण कर अपने स्तर से आवश्यक कार्यवाही करने का कष्ट करें।');
-   if(f.deadline)html+=p('उत्तर प्रस्तुत करने की अवधि: '+f.deadline+'।');
+   html+='<p><b>विषय – '+(issuer?(f.absence?'अनुपस्थित पाए जाने के संबंध में':f.work?'कार्य न किए जाने के संबंध में':'प्राप्त शिकायत के संबंध में'):e(str(f.post))+' के कार्य / उपस्थिति के संबंध में सूचना एवं परीक्षण का अनुरोध')+' ।</b></p>';
+   const factText=facts.map(t=>str(t).replace(/[।.\s]+$/u,'')).join(' तथा ');
+   const jp=t=>'<p style="text-align:justify">'+e(t)+'</p>';
+   if(issuer){
+     html+=jp((f.dates?'दिनांक '+f.dates+' के संबंध में ':'')+'अधोहस्ताक्षरी के संज्ञान में आया है कि आप '+factText+'। आपका यह कृत्य पदीय दायित्वों के प्रति लापरवाही एवं उदासीनता को दर्शाता है, जिससे ग्राम पंचायत में '+(f.post==='सफाईकर्मी'?'साफ-सफाई एवं जनहित':'शासकीय एवं जनहित')+' के कार्य प्रभावित होते हैं।');
+     html+=jp('अतः इस नोटिस के माध्यम से आपको निर्देशित किया जाता है कि '+(f.deadline?f.deadline+' के भीतर':'नोटिस प्राप्ति के उपरांत शीघ्र')+' अपना लिखित स्पष्टीकरण साक्ष्य सहित अधोहस्ताक्षरी के कार्यालय में प्रस्तुत करें तथा भविष्य में अपने दायित्वों का नियमित एवं समयबद्ध निर्वहन सुनिश्चित करें।');
+     html+=jp('निर्धारित समय में संतोषजनक स्पष्टीकरण प्राप्त न होने की दशा में प्रकरण उच्चाधिकारियों को आवश्यक कार्यवाही हेतु प्रेषित कर दिया जाएगा, जिसका समस्त उत्तरदायित्व स्वयं आपका होगा।');
+   }else{
+     html+=jp('सादर अवगत कराना है कि उपलब्ध सूचना के अनुसार संबंधित '+str(f.post)+' '+factText+'।');
+     html+=jp('अतः आपसे अनुरोध है कि कृपया उपर्युक्त सूचना एवं संबंधित अभिलेखों का परीक्षण कर अपने स्तर से आवश्यक कार्यवाही करने का कष्ट करें।');
+   }
  }else html+=payload.paragraphs.map(par=>'<p style="text-align:justify">'+e(str(par)).replace(/\n/g,'<br>')+'</p>').join('');
  const attachments=[...(payload.attachments||[])];
  for(const file of b.att||[])if(file.name&&!/पिछले|मसौदा|मसौदे|previous.*draft/i.test(file.name)&&!attachments.some(t=>t.includes(file.name)))attachments.push(file.name);
@@ -223,13 +234,18 @@ export function render(payload,b={}) {
  const address=intent.otherPerson?str(payload.senderAddress):(gpOffice?office:str(b.profile?.addressHindi||b.profile?.address));
  // Avoid appending a second copy of the office address after a saved full mailing address.
  const signature=[senderName,signRole,address||(intent.otherPerson?'':office)].filter(Boolean).join('\n');
- html+='<table data-pai-signature="1"><tbody><tr><td style="text-align:left"><span data-pai-date="'+e(knownDate)+'">दिनांक: '+e(knownDate)+'</span></td><td style="text-align:right">'+(application?'प्रार्थी':'भवदीय')+(signature?'<br>'+e(signature).replace(/\n/g,'<br>'):'')+'</td></tr></tbody></table>';
+ const many=/हम\s*सभी|ग्रामवासी(?:यों)?\s*की\s*ओर|ग्रामीणों\s*की\s*ओर|प्रार्थीगण|सामूहिक/u.test(requestText);
+ const isNotice=officeRef&&/नोटिस|आदेश|notice/i.test(kind+' '+requestText);
+ const signLines=application?[senderName,signRole,address]:[senderName?'( '+senderName+' )':'',signRole,...String(address||(intent.otherPerson?'':office)).split(/\n|,\s*/)];
+ if(isNotice||officeRef)html+=signBlock('',signLines);
+ else html+='<table data-pai-signature="1" style="width:100%;border:0"><tbody><tr><td style="text-align:left;vertical-align:bottom;border:0"><span data-pai-date="'+e(knownDate)+'">दिनांक – '+e(knownDate)+'</span></td><td style="border:0">'+signBlock(application?(many?'प्रार्थीगण':'प्रार्थी'):'भवदीय',signLines)+'</td></tr></tbody></table>';
  let copies=[...(payload.copies||[])];
  if(!copies.length&&!application&&!certificate&&!minutes){
    const copyRole=({gpa:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी'],gva:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी'],sahayak:['पंचायत सचिव','सहायक विकास अधिकारी (पंचायत)'],pradhan:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी'],prashasak:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी'],ado:['खण्ड विकास अधिकारी','जिला पंचायत राज अधिकारी'],bdo:['जिला पंचायत राज अधिकारी','मुख्य विकास अधिकारी'],dpro:['मुख्य विकास अधिकारी'],adpro:['जिला पंचायत राज अधिकारी'],ddo:['मुख्य विकास अधिकारी']}[c.roleCode]||[]).find(t=>!finalRecipient.includes(t));
    if(copyRole&&!finalRecipient.includes(copyRole))copies=[copyRole+' — सूचनार्थ'];
  }
- if(copies.length)html+=p('प्रतिलिपि:\n'+copies.map((x,i)=>(i+1)+'. '+x).join('\n'));
+ if(!payload.copies?.length&&(isNotice||staffNotice)&&!application){const all=({gpa:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी'],gva:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी'],prashasak:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी'],pradhan:['सहायक विकास अधिकारी (पंचायत)','खण्ड विकास अधिकारी']}[c.roleCode]);if(all)copies=all;}
+ if(copies.length)html+=p('प्रतिलिपि – निम्नलिखित को सूचनार्थ एवं आवश्यक कार्यवाही हेतु प्रेषित ।\n'+copies.map((x,i)=>(i+1)+'. '+x.replace(/\s*—\s*सूचनार्थ$/,'')+' महोदय'+(c.block&&!/विकास\s*खण्ड|जनपद/.test(x)?' , विकास खण्ड – '+c.block:'')+' ।').join('\n'));
  // Missing data belongs to the separate editable review panel, not to
  // the actual letter. Never output "[यहाँ भरें]" inside an official draft.
  html=html.replace(/\[[^\]\n]{1,100}(?:भरें|लिखें|जोड़ें|डालें)\]/g,'');
@@ -241,7 +257,7 @@ export function render(payload,b={}) {
  if(!intent.otherPerson&&!address&&(citizen||personal||!office))missing.push('प्रेषक का पूरा पत्राचार पता (प्रोफ़ाइल में भरें)');
  if(intent.otherPerson&&intent.unverifiedName)missing.push('निर्देश में दिए प्रार्थी के नाम की हिंदी वर्तनी जाँचें');
  if(!certificate&&!minutes&&!finalRecipient)missing.push('प्राप्तकर्ता एवं पता');
- if(!knownNumber&&!citizen&&!personal)missing.push('पत्रांक (यदि आवश्यक हो)');
+ if(!knownNumber&&!citizen&&!personal)missing.push(officeRef?'पत्रांक संख्या (अभी डिफ़ॉल्ट "मेमो" लगा है)':'पत्रांक (यदि आवश्यक हो)');
 
  if(!gp&&['gpa','gva','pradhan','prashasak'].includes(c.roleCode))missing.push('संबंधित ग्राम पंचायत');
  if(gpOffice&&!c.block)missing.push('कार्यालय के लिए विकास खण्ड');
