@@ -145,6 +145,7 @@
       '<div class="pai-go-result-info"><strong>'+escapeHTML(hit.title||doc.title)+'</strong>'+
       (sub?'<small>'+sub+'</small>':"")+
       (pageCount?'<small>मूल PDF के उपलब्ध '+pageCount+' पृष्ठ</small>':"")+
+      ((u=>{const off=/^https?:\/\/[^/]*\.(gov|nic)\.in\//i.test(u||""); const s=off?u:"https://shasanadesh.up.gov.in/"; return '<small class="pai-go-src">आधिकारिक स्रोत (Official source): <a href="'+escapeHTML(s)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(new URL(s).hostname)+'</a></small>';})(doc.sourceUrl||doc.url))+
 
       '<div class="pai-go-actions">'+action+'</div></div></article>';
   }
